@@ -1,0 +1,6 @@
+# Jupyter autosaves
+.ipynb_checkpoints/
+
+# Large data: download these yourself (see README)
+*.fits
+data/*.csv
