@@ -1,0 +1,21 @@
+# Third-party packages used by the two notebooks, plus Jupyter to run them.
+# Exact versions: the set the notebooks were tested with, on Python 3.13.
+# Install with: pip install -r requirements.txt
+# (in a virtual environment, or after the Anaconda step in the README).
+
+# classifier/stellarclassification.ipynb
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.16.3
+
+# both notebooks
+numpy==2.3.5
+matplotlib==3.10.6
+astroquery==0.4.11
+
+# image-pipeline/pipeline.ipynb
+astropy==7.1.1
+photutils==3.0.0
+
+# to open and run the notebooks (any recent version)
+jupyter

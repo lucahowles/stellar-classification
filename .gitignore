@@ -4,3 +4,6 @@
 # Large data: download these yourself (see README)
 *.fits
 data/*.csv
+
+# Python virtual environment (see README)
+.venv/
