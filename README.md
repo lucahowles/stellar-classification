@@ -64,7 +64,7 @@ The CSV isn't in the repo because of its size. FITS images are downloaded by the
 Start Jupyter from the repo root with `jupyter lab` (or `jupyter notebook`), open a notebook, pick a Python 3 kernel from the environment you installed into, and run all cells from the top. The notebooks use paths relative to their own folder (for example `../data/`), so open them from where they are rather than moving them.
 
 Suggested order:
-1. `classifier/stellarclassification.ipynb` (Stage 0). Needs `data/star_classification.csv`. Sections 1 to 11 run offline. Section 12 queries SDSS DR17 over the internet in small batches, with pauses to respect SkyServer's rate limit. That usually takes a minute or two, longer if the server asks it to back off. It saves the result to `data/magtype_check.csv` and reuses that file on later runs, so it only needs internet the first time.
+1. `classifier/stellarclassification.ipynb` (Stage 0). Needs `data/star_classification.csv`. Every section except 12 runs offline. Section 12 queries SDSS DR17 over the internet in small batches, with pauses to respect SkyServer's rate limit. That usually takes a minute or two, longer if the server asks it to back off. It saves the result to `data/magtype_check.csv` and reuses that file on later runs, so it only needs internet the first time. Section 13 saves the photometry-only model and its metadata to `models/` (created if missing; not committed, because the notebook regenerates it).
 2. `image-pipeline/pipeline.ipynb` (Stage 1). Doesn't use the CSV. It needs internet throughout: it queries SDSS and downloads a FITS image on every run. Some cells run `%pip install` for the packages they use; with the environment above these find everything already installed.
 
 The two notebooks are independent, so you can also run the pipeline on its own.
@@ -74,7 +74,7 @@ The two notebooks are independent, so you can also run the pipeline on its own.
 |---|---|
 | Installing packages (conda or pip) | Yes |
 | Downloading the Kaggle CSV | Yes |
-| Classifier, Sections 1 to 11 | No |
+| Classifier, every section except 12 | No |
 | Classifier, Section 12 | First run only (then cached in `data/magtype_check.csv`) |
 | Image pipeline | Yes, every run |
 
