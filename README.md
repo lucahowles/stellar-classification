@@ -1,11 +1,24 @@
 # Stellar Classification ML
 
-A learning project in machine learning for astronomy. The goal is to classify SDSS objects as stars, galaxies or quasars, first from a catalogue table and then from raw survey images.
+Machine learning for astronomy: classifying SDSS objects as stars, galaxies or quasars, first from a catalogue table and then from raw survey images.
+
+## Results
+
+Random Forest classifier on 100,000 SDSS DR17 objects (`u g r i z` magnitudes, with and without redshift):
+
+| Model | Accuracy | Notes |
+|---|---|---|
+| With spectroscopic redshift | 98% | Quasar F1 0.95 |
+| Photometry only (no redshift) | 89% | Quantifies how much the classifier depends on redshift |
+
+- **Without redshift, quasars and stars are confused with each other**, and their recall falls to 81% and 78%.
+- **The dataset was validated against SDSS DR17** with SQL queries (300 of 300 objects matched).
+- **The image pipeline** measures brightness from raw survey images, with results checked against SDSS catalogue magnitudes.
 
 ## Stages
-- **Stage 0: tabular classifier** (`classifier/stellarclassification.ipynb`). A Random Forest trained on SDSS `u g r i z` magnitudes and redshift.
+- **Stage 0: tabular classifier** (`classifier/stellarclassification.ipynb`). A Random Forest trained on SDSS `u g r i z` magnitudes and redshift, plus a photometry-only model that doesn't use redshift. The photometry-only model is the one that can later be run on measurements taken from images, since images can't provide redshift. Includes the SQL validation against SDSS DR17.
 - **Stage 1: FITS image pipeline** (`image-pipeline/pipeline.ipynb`). Downloads SDSS images with `astroquery`, converts pixels to sky coordinates with WCS, and runs aperture photometry with `photutils`, checked against SDSS catalogue magnitudes.
-- **Planned:** automated source detection, multi-band photometry, and classifying the sources the pipeline detects.
+- **Next:** run the photometry-only model on magnitudes measured from images, to quantify the drop from catalogue to real data. After that: automated source detection, multi-band photometry, and classifying the sources the pipeline detects.
 
 ## Getting started
 
@@ -38,10 +51,6 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
-
-#### Windows notes
-- **Keep the path short.** Windows limits file paths to 260 characters unless long paths are enabled, and one of Jupyter's dependencies installs some very deeply nested files. If installation fails with `No such file or directory` and a hint about long paths, clone into a short folder such as `C:\code\stellar-classification`, or [enable long paths](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation#enable-long-paths-in-windows-10-version-1607-and-later).
-- **Smart App Control.** Windows 11 can block compiled Python extensions it doesn't recognise. You'll see `ImportError: DLL load failed ... An Application Control policy has blocked this file`, often when importing `astropy`. Whether it happens depends on where the package came from: in testing with Smart App Control on, the conda-forge channel's builds and a brand-new astropy release from pip were blocked, but Option A and the exact versions in `requirements.txt` were not. Try that before turning Smart App Control off: turning it off weakens your PC's protection, and on many Windows versions it can't be turned back on without resetting Windows.
 
 ### 2. Download the data
 The tabular data is the **Stellar Classification Dataset - SDSS17** by fedesoriano on Kaggle (100,000 objects, 18 columns):
@@ -79,3 +88,7 @@ The two notebooks are independent, so you can also run the pipeline on its own.
 | Image pipeline | Yes, every run |
 
 SDSS's servers sometimes rate-limit or time out. If a query cell fails, wait a minute and run it again.
+
+## Troubleshooting (Windows)
+- **Keep the path short.** Windows limits file paths to 260 characters unless long paths are enabled, and one of Jupyter's dependencies installs some very deeply nested files. If installation fails with `No such file or directory` and a hint about long paths, clone into a short folder such as `C:\code\stellar-classification`, or [enable long paths](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation#enable-long-paths-in-windows-10-version-1607-and-later).
+- **Smart App Control.** Windows 11 can block compiled Python extensions it doesn't recognise. You'll see `ImportError: DLL load failed ... An Application Control policy has blocked this file`, often when importing `astropy`. Whether it happens depends on where the package came from: in testing with Smart App Control on, the conda-forge channel's builds and a brand-new astropy release from pip were blocked, but Option A and the exact versions in `requirements.txt` were not. Try that before turning Smart App Control off: turning it off weakens your PC's protection, and on many Windows versions it can't be turned back on without resetting Windows.
